@@ -1,0 +1,6 @@
+{
+	"ver": 1,
+	"name": "Auto-fill View Property",
+	"icon": "layout-grid",
+	"description": "Automatically fills the 'view' text property with the name of the current view when a new record is created."
+}
