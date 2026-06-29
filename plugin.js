@@ -20,6 +20,10 @@ class Plugin extends CollectionPlugin {
 
 	DEBUG = false;
 
+	// Name of the text property to auto-fill with the view name.
+	// Change this if your property is named differently (case-sensitive).
+	VIEW_PROPERTY = "view";
+
 	onLoad() {
 		const knownGuids = new Set();
 		try { if (this.collectionRoot?.guid)    knownGuids.add(this.collectionRoot.guid); } catch(e) {}
@@ -50,7 +54,7 @@ class Plugin extends CollectionPlugin {
 			const ungrouped = [];
 
 			for (const record of records) {
-				const viewName = record.text("view");
+				const viewName = record.text(this.VIEW_PROPERTY);
 				if (viewName) {
 					if (!groups.has(viewName)) groups.set(viewName, []);
 					groups.get(viewName).push(record);
@@ -127,7 +131,7 @@ class Plugin extends CollectionPlugin {
 				if (attempt < 20) setTimeout(() => applyToRecord(guid, viewName, attempt + 1), 50);
 				return;
 			}
-			const viewProp = record.prop("view");
+			const viewProp = record.prop(this.VIEW_PROPERTY);
 			if (!viewProp) return;
 			if (viewProp.text() != null) return;
 			viewProp.set(viewName);

@@ -20,7 +20,7 @@ This lets you use a single collection across multiple views and instantly filter
 
 ## Requirements
 
-- A **text property** named exactly `view` on your collection.
+- A **text property** on your collection (named `view` by default — configurable, see below).
 - Thymer with plugin support enabled.
 
 ---
@@ -31,7 +31,7 @@ This lets you use a single collection across multiple views and instantly filter
 
 In your collection, add a new property:
 - **Type:** Text
-- **Name:** `view` (lowercase, exact match)
+- **Name:** `view` (lowercase — or any name you prefer, see Configuration below)
 
 ### Step 2 — Enable the custom sidebar mode *(optional but recommended)*
 
@@ -58,6 +58,27 @@ This step activates the sidebar grouping feature. Skip it if you only want the a
 Press **Cmd+Shift+R** (macOS) or **Ctrl+Shift+R** (Windows/Linux).
 
 > This step is required. Event listeners are registered at startup — without a hard reload the plugin will not react to new records.
+
+---
+
+## Configuration
+
+At the top of the plugin class, two properties let you customize behavior without digging into the code:
+
+```js
+DEBUG = false;
+VIEW_PROPERTY = "view";
+```
+
+| Property | Default | Description |
+|----------|---------|-------------|
+| `DEBUG` | `false` | Set to `true` to enable console logs for troubleshooting |
+| `VIEW_PROPERTY` | `"view"` | Name of the text property to auto-fill. Change this if your property has a different name (case-sensitive) |
+
+Example — if your property is named `origine`:
+```js
+VIEW_PROPERTY = "origine";
+```
 
 ---
 
